@@ -9,13 +9,23 @@ at most 280 characters, a single line, a single sentence.
 Python 3, standard library only, deterministic, no network, no secrets.
 """
 
+import hashlib
 import os
 
-LINE = (
+# The midnight raid, built in two beats:
+#   SETUP -- the fridge light clicks on like a stage light and the
+#            leftovers take their bow: the kitchen becomes a theatre,
+#            so the raid reads as a performance, not a snack.
+#   TWIST -- the eater stands, so the calories can't find a chair:
+#            the old "standing up doesn't count" excuse, literalised
+#            into furniture. The chair is the joke's surprise.
+SETUP = (
     "At midnight the fridge light clicks on like a stage light, "
-    "the leftovers take their bow, and I eat standing up so the "
-    "calories can't find a chair."
+    "the leftovers take their bow, and I eat standing up"
 )
+TWIST = "so the calories can't find a chair."
+
+LINE = " ".join([SETUP, TWIST])
 
 MAX_CHARS = 280
 
@@ -57,6 +67,7 @@ def main():
         raise SystemExit("gate failed after write: " + "; ".join(failures))
 
     print("wrote %s (%d chars, %d words)" % (path, len(text), len(text.split())))
+    print("sha256 %s" % hashlib.sha256(raw).hexdigest())
     print(text)
 
 
